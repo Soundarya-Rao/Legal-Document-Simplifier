@@ -163,6 +163,12 @@ def print_summary(results_csv_path: str) -> None:
 def main():
     parser = argparse.ArgumentParser(description="Run RAG evaluation on sample insurance policy.")
     parser.add_argument(
+        "--questions",
+        type=str,
+        default="tests/eval_questions.csv",
+        help="Path to questions CSV file (default: tests/eval_questions.csv).",
+    )
+    parser.add_argument(
         "--k",
         type=int,
         default=None,
@@ -181,18 +187,27 @@ def main():
     )
     args = parser.parse_args()
 
+    questions_csv = (
+        args.questions
+        if os.path.isabs(args.questions)
+        else os.path.abspath(os.path.join(PROJECT_ROOT, args.questions))
+    )
+    q_stem = os.path.splitext(os.path.basename(questions_csv))[0]
+
     if args.k is not None:
         config.RETRIEVAL_K = args.k
     if args.hybrid:
         config.USE_HYBRID = True
 
-    if args.hybrid:
-        k_label = args.k if args.k is not None else 8
+    if q_stem != "eval_questions":
+        results_csv = os.path.join(PROJECT_ROOT, "tests", f"eval_results_{q_stem}.csv")
+    elif args.hybrid:
+        k_label = args.k if args.k is not None else config.RETRIEVAL_K
         results_csv = os.path.join(PROJECT_ROOT, "tests", f"eval_results_k{k_label}_hybrid.csv")
     elif args.k is not None:
         results_csv = os.path.join(PROJECT_ROOT, "tests", f"eval_results_k{args.k}.csv")
     else:
-        results_csv = RESULTS_CSV
+        results_csv = os.path.join(PROJECT_ROOT, "tests", f"eval_results_{q_stem}.csv")
 
     only_ids = (
         {x.strip() for x in args.only.split(",") if x.strip()}
@@ -200,15 +215,15 @@ def main():
         else None
     )
 
-    if not os.path.exists(QUESTIONS_CSV):
-        raise FileNotFoundError(f"Questions file not found: {QUESTIONS_CSV}")
+    if not os.path.exists(questions_csv):
+        raise FileNotFoundError(f"Questions file not found: {questions_csv}")
     if not os.path.exists(PDF_PATH):
         raise FileNotFoundError(f"Sample PDF not found: {PDF_PATH}")
 
     vector_store = load_or_build_index(PDF_PATH)
     completed = load_existing_results(results_csv)
 
-    with open(QUESTIONS_CSV, "r", encoding="utf-8-sig", newline="") as f:
+    with open(questions_csv, "r", encoding="utf-8-sig", newline="") as f:
         questions = list(csv.DictReader(f))
 
     if only_ids is not None:
