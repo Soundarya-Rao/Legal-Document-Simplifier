@@ -52,6 +52,9 @@ CACHE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 # keeping embedding API calls well below the 100 requests per minute rate limit.
 CHUNK_SIZE = 1500
 CHUNK_OVERLAP = 200
+# Frozen after evaluation on tests/eval_questions.csv (k=8 + hybrid retrieval). Do not change before the held-out test.
+RETRIEVAL_K = 8
+USE_HYBRID = True
 
 # Batching and throttling configuration for embedding generation
 # Why: gemini-embedding-2 has a free-tier limit of 100 requests per minute.

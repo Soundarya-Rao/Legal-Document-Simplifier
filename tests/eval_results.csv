@@ -1,0 +1,88 @@
+id,question,type,answer,cited_pages,refused,citation_ok,manual_correct
+1,"What is the daily room rent limit, and what is the limit if I am admitted to the ICU?",answerable,"Based on the provided document, the limits for room rent and ICU admission are as follows:
+
+* **Daily Room Rent Limit:** Room, Board, and Nursing expenses (excluding registration and service expenses) are covered up to **1% of the Sum Insured per day** [Page 6].
+* **ICU Limit:** If you are admitted into the Intensive Care Unit (ICU), the expenses are covered up to **2% of the Sum Insured per day** [Page 6].",6,false,true,
+2,"Is there an overall cap on room, boarding and nursing expenses for one illness or injury?",answerable,"Yes, there is an overall cap. 
+
+According to the policy, all admissible claims for Room, Board & Nursing Expenses (including ICU expenses) during the policy period are capped at a maximum of **25% of the Sum Insured per illness or injury**. 
+
+Additionally, daily limits apply as follows:
+* Standard Room, Board & Nursing expenses are covered up to **1% of the Sum Insured per day**.
+* Intensive Care Unit (ICU) expenses are covered up to **2% of the Sum Insured per day**.
+
+[Page 6]",6,false,true,
+3,"What is the maximum payable for doctor, surgeon and specialist fees for one illness?",answerable,"Based on the provided document, the maximum payable for medical practitioner, surgeon, anesthetist, consultant, and specialist fees is restricted to a maximum of **40% of the Sum Insured per illness or injury** [Page 6]. 
+
+Additionally, the document specifies that the amounts payable for these fees are limited to the rate applicable to your entitled room category [Page 6].",6,false,true,
+4,How much does the policy pay for cataract treatment?,answerable,"Based on the provided document, the payment for cataract treatment (including surgery) is limited to **15% of the Sum Insured**, up to a maximum of **INR 25,000 per eye**. 
+
+Additionally, this payment is subject to a first two-year exclusion period for cataract as provided under the policy [Page 6].",6,false,true,
+5,How much will the policy reimburse for ambulance costs?,answerable,This information is not mentioned in the provided document.,,true,false,
+6,What is the limit for pre-hospitalisation expenses?,answerable,"Based on the provided document, the limits for **Pre-Hospitalisation Expenses** are defined by time frame and treatment scope:
+
+* **Time Limit:** Expenses are covered for medical costs incurred during a period of up to **30 days prior to hospitalisation**. [Page 5]
+* **Treatment Limit:** The claim is limited strictly to treatment taken before hospitalisation for an ailment, disease, or injury that is **not different from** the one that made hospitalisation necessary. [Page 5]
+
+*(Note: Specific monetary or percentage limits for general pre-hospitalisation expenses are not mentioned in the provided document.)*",5,true,false,
+7,What is the limit for Ayurvedic treatment?,answerable,"Based on the provided document, the limit for Ayurvedic treatment is **up to a maximum of INR 20,000** [Page 7]. 
+
+This coverage is subject to the condition that the treatment is received at an Ayurvedic hospital that meets the policy's definition of a hospital and is registered with a local Government body for that purpose [Page 7].",7,false,true,
+8,What is covered under domiciliary hospitalisation and what is the limit?,answerable,"Based on the provided document, here is what is covered under Domiciliary Hospitalisation and its limit:
+
+### **What is Covered:**
+Domiciliary Hospitalisation covers **Reasonable and Customary Expenses** for medical treatment lasting **more than three days** for an illness, disease, or injury that normally requires care at a hospital or nursing home, but is instead taken while confined at home in India [Page 2, Page 7]. 
+
+This coverage applies under either of the following circumstances [Page 2]:
+1. The patient’s medical condition is such that they cannot be removed/moved to a hospital or nursing home.
+2. The patient cannot be moved to a hospital or nursing home due to a lack of accommodation.
+
+*(Note: It does not cover pre- and post-domiciliary hospitalisation expenses or treatment for specific listed diseases mentioned in the policy [Page 3]).*
+
+---
+
+### **Coverage Limit:**
+* The insurer covers expenses up to **20% of the Sum Insured** or up to a maximum of **INR 20,000**, whichever is less [Page 7].","2,3,7",false,true,
+9,How often can I get a free medical check-up and how much is covered?,answerable,"Based on the provided document:
+
+* **Frequency:** You are eligible for a free medical check-up for **every four consecutive claim-free years** that you have been insured with the insurer without any break in insurance. [Page 7]
+* **Coverage Amount:** The check-up can be arranged at an empanelled diagnostic center, or the insurer will reimburse the cost incurred, **up to a maximum of 1% of the Sum Insured, capped at a maximum of INR 2,500**. [Page 7]",7,false,true,
+10,Do I have to pay anything extra if I get treated in a non-network hospital?,answerable,"This information is not mentioned in the provided document [Page 5, Page 7, Page 13, Page 15].","5,7,13,15",true,false,
+11,What happens to my sum insured limit if I am hospitalised after an accident?,answerable,"If you are hospitalised following an accident, your available Sum Insured limit will be increased to **125% of the remaining sum insured amount** (calculated after deducting any claims already paid or outstanding as of the accident date, excluding any accrued cumulative bonus) [Page 8]. 
+
+However, this increase is subject to the following rules:
+* The increase over your base sum insured is capped at a maximum of **INR 1,00,000/-** [Page 8].
+* This benefit is payable **only once per Insured Person** during the policy period [Page 8].",8,false,true,
+12,How long is the waiting period for pre-existing diseases?,answerable,"Based on the provided document, the waiting period for pre-existing diseases depends on whether you hold a standard policy with this insurer or are rolling over/renewing a policy from another insurer:
+
+* **Standard Waiting Period:** Pre-existing conditions are excluded until **48 consecutive months (4 full years)** have passed without a break from the inception date of your first policy with the insurer [Page 8]. 
+
+* **Rollover / Renewal Policies from another Insurer:** If your policy is a rollover or renewal from another insurer without break, the waiting period is reduced based on your prior continuous coverage (up to the sum insured limit of the expiring policy) [Page 9]:
+  * **At least 4 years of continuous coverage:** The pre-existing condition exclusion is completely waived (no waiting period) [Page 9].
+  * **At least 3 years of continuous coverage:** A waiting period of **1 year** applies from the start of the policy [Page 9].
+  * **At least 2 years of continuous coverage:** A waiting period of **2 years** applies from the start of the policy [Page 9].
+  * **At least 1 year of continuous coverage:** A waiting period of **3 years** applies from the start of the policy [Page 9].","8,9",false,true,
+13,"Is there a waiting period right after buying the policy, and does it apply to accidents?",answerable,"Yes, there is a waiting period of the first 30 days of cover from the commencement of the policy for any disease or illness that is contracted or diagnosable within that time [Page 9]. 
+
+However, this waiting period **does not** apply to medical expenses incurred as a result of Accidental Bodily Injury [Page 9].",9,false,true,
+14,Is diabetes covered in the first two years of the policy?,answerable,"Based on the provided document, the policy lists ""Diabetes and related complications"" under the exclusions applicable to the first two years of cover from the commencement of the policy [Page 10]. Therefore, these are excluded during that initial two-year period unless specific waiver conditions (such as a renewal or rollover) apply as mentioned in the document.",10,false,true,
+15,After how many years is joint replacement surgery for degenerative conditions covered?,answerable,This information is not mentioned in the provided document.,,true,false,
+16,Does the policy cover pregnancy and childbirth?,answerable,This information is not mentioned in the provided document.,,true,false,
+17,Is treatment for mental illness covered?,answerable,"Based on the provided document, treatment for any mental illness or psychiatric or psychological ailment or condition is listed under the exclusions [Page 11]. Therefore, it is not covered. 
+
+[Page 11]",11,false,true,
+18,Will the policy pay for treatment I take outside India?,answerable,"No, the policy does not cover treatment outside of India. Treatment outside India is listed as an exclusion under the policy [Page 11].",11,false,true,
+19,How soon must I inform the insurer after being hospitalised?,answerable,This information is not mentioned in the provided document.,,true,false,
+20,By when do I have to submit my reimbursement claim after discharge?,answerable,"For post-hospitalization claims, you must submit your claim within 15 days from the completion of the post-hospitalization treatment, subject to a maximum of 75 days from the date you were discharged from the hospital [Page 13]. 
+
+Additionally, for claims in general, if there is a delayed submission without a justified reason, the Insurer has the right not to consider the claim for reimbursement [Page 13].",13,false,true,
+21,What is the free-look period for this policy?,not_in_doc,This information is not mentioned in the provided document.,,true,false,
+22,Does the policy cover telemedicine or online doctor consultations?,not_in_doc,This information is not mentioned in the provided document.,,true,false,
+23,Is there a wellness programme or gym membership benefit?,not_in_doc,This information is not mentioned in the provided document.,,true,false,
+24,Can I pay my premium in monthly instalments?,not_in_doc,This information is not mentioned in the provided document.,,true,false,
+25,Is robotic surgery covered under this policy?,not_in_doc,This information is not mentioned in the provided document.,,true,false,
+26,Does the policy pay a lump sum if I am diagnosed with a critical illness?,not_in_doc,"This information is not mentioned in the provided document [Pages 1, 6, 7, 13].","1,6,7,13",true,false,
+27,Is there a daily hospital cash allowance?,not_in_doc,"This information is not mentioned in the provided document. [Pages 1, 3, 6, 15]","1,3,6,15",true,false,
+28,What is the insurer's claim settlement ratio?,not_in_doc,This information is not mentioned in the provided document.,,true,false,
+29,"Can I port this policy to another insurer, and how?",not_in_doc,"This information is not mentioned in the provided document. [Page 9, Page 17]","9,17",true,false,
+30,Does the policy give a second medical opinion service?,not_in_doc,This information is not mentioned in the provided document.,,true,false,

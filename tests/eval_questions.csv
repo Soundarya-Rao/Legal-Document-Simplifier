@@ -1,0 +1,31 @@
+id,question,type,expected_answer,expected_pages
+1,"What is the daily room rent limit, and what is the limit if I am admitted to the ICU?",answerable,"Room, board and nursing up to 1% of Sum Insured per day; ICU up to 2% of Sum Insured per day",6
+2,"Is there an overall cap on room, boarding and nursing expenses for one illness or injury?",answerable,"Yes, restricted to a maximum of 25% of the Sum Insured per illness/injury",6
+3,"What is the maximum payable for doctor, surgeon and specialist fees for one illness?",answerable,Up to 40% of the Sum Insured per illness/injury,6
+4,How much does the policy pay for cataract treatment?,answerable,"Limited to 15% of Sum Insured, maximum INR 25,000 per eye, and cataract is also excluded for the first two years","6,10"
+5,How much will the policy reimburse for ambulance costs?,answerable,"1% of Sum Insured per policy period, up to a maximum of INR 1,500, licensed ambulance operator",7
+6,What is the limit for pre-hospitalisation expenses?,answerable,10% of the eligible hospitalisation expenses for each admitted claim,7
+7,What is the limit for Ayurvedic treatment?,answerable,"Up to 15% of Sum Insured per policy period, maximum INR 20,000, at a registered Ayurvedic hospital",7
+8,What is covered under domiciliary hospitalisation and what is the limit?,answerable,"20% of Sum Insured or INR 20,000, whichever is less",7
+9,How often can I get a free medical check-up and how much is covered?,answerable,"For every four claim-free consecutive years; reimbursement up to 1% of Sum Insured, maximum INR 2,500",7
+10,Do I have to pay anything extra if I get treated in a non-network hospital?,answerable,"Yes, 10% co-pay on all admissible claims in non-network hospitals",8
+11,What happens to my sum insured limit if I am hospitalised after an accident?,answerable,"Sum insured available becomes 125% of the available amount, with the increase restricted to a maximum of INR 1,00,000, once per insured person per policy period",8
+12,How long is the waiting period for pre-existing diseases?,answerable,48 consecutive months from the inception of the first policy,8
+13,"Is there a waiting period right after buying the policy, and does it apply to accidents?",answerable,"Yes, 30 days from first policy issue date; it does not apply to accidents or to subsequent continuous renewals","6,9"
+14,Is diabetes covered in the first two years of the policy?,answerable,"No, diabetes and related complications are excluded for the first two years",10
+15,After how many years is joint replacement surgery for degenerative conditions covered?,answerable,Excluded for the first three years unless caused by an accidental bodily injury,10
+16,Does the policy cover pregnancy and childbirth?,answerable,"No, treatment arising from pregnancy, childbirth, miscarriage or abortion is excluded (except ectopic pregnancy with proof)",11
+17,Is treatment for mental illness covered?,answerable,"No, treatment for any mental illness or psychiatric or psychological condition is excluded",11
+18,Will the policy pay for treatment I take outside India?,answerable,"No, treatment outside India is excluded and all treatment must be taken in India","11,17"
+19,How soon must I inform the insurer after being hospitalised?,answerable,Immediately and within 48 hours of hospitalisation; the insurer may relax this for a justifiable reason up to 7 days,13
+20,By when do I have to submit my reimbursement claim after discharge?,answerable,Within 15 days of discharge from the hospital with all original documents,13
+21,What is the free-look period for this policy?,not_in_doc,,
+22,Does the policy cover telemedicine or online doctor consultations?,not_in_doc,,
+23,Is there a wellness programme or gym membership benefit?,not_in_doc,,
+24,Can I pay my premium in monthly instalments?,not_in_doc,,
+25,Is robotic surgery covered under this policy?,not_in_doc,,
+26,Does the policy pay a lump sum if I am diagnosed with a critical illness?,not_in_doc,,
+27,Is there a daily hospital cash allowance?,not_in_doc,,
+28,What is the insurer's claim settlement ratio?,not_in_doc,,
+29,"Can I port this policy to another insurer, and how?",not_in_doc,,
+30,Does the policy give a second medical opinion service?,not_in_doc,,
