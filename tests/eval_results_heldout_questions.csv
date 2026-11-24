@@ -1,0 +1,24 @@
+id,question,type,answer,cited_pages,refused,citation_ok,manual_correct,grader_note
+101,How many days of grace do I get to pay my renewal premium without losing continuity benefits?,answerable,You get a specified grace period of 15 days immediately following the premium due date to pay your renewal premium without losing continuity benefits such as waiting periods and coverage of pre-existing conditions or diseases [Page 3].,3,false,true,1,
+102,"How much does my sum insured increase for each claim-free renewal, and what is the cap?",answerable,"Based on the provided document, if no claim has been made and the policy is renewed with us without any break (or within the grace period), the Sum Insured will automatically increase by **5%** for each claim-free year [Page 14]. 
+
+The maximum cumulative bonus (the cap) shall not exceed **25%** of the Sum Insured in any policy year [Page 14].",14,false,true,1,
+103,"If I cancel the policy myself after two months and have made no claim, how much premium is refunded?",answerable,"If you cancel the policy yourself and no claim has been made, the amount of premium refunded depends on the period the policy has been on risk, as detailed below:
+
+* For a period on risk of up to one month: 75% of the annual rate [Page 17]
+* For a period on risk of up to three months: 50% of the annual rate [Page 17]
+
+Since your policy has been active for two months (which falls under ""up to three months""), **50% of the annual rate** of the premium will be refunded [Page 17].",17,false,true,1,
+104,What is the minimum number of inpatient beds a hospital needs in a town with a population below 10 lakh?,answerable,"Based on the provided document, a hospital located in a town with a population of less than 10,00,000 (10 lakh) must have at least 10 inpatient beds [Page 3].",3,false,true,1,
+105,Is dental treatment covered?,answerable,"Dental treatment or surgery of any kind is not covered, unless it is required as a result of Accidental Bodily Injury to natural teeth that requires hospitalization treatment [Page 11].",11,false,true,1,
+106,"Is there a payout for a long hospital stay, and who qualifies?",answerable,"Based on the provided document, the policy includes a benefit called ""Parental Care"" for persons above 60 years of age, which covers attendant nursing expenses after discharge from the hospital [Page 8]. 
+
+Here are the details for who qualifies and how the payout works:
+* **Who qualifies:** Persons above 60 years of age, provided the treating medical practitioner at the hospital where the hospitalization took place recommends the duration of such nursing care requirement, and the attendant nurse qualifies the insurer's definition [Page 8].
+* **The payout:** The insurer pays for attendant nursing expenses after discharge for INR 500 or the actual amount, whichever is lesser, per day up to a maximum of 10 days per hospitalization [Page 8]. These expenses can be reimbursed for a period not exceeding 15 days during the entire policy period [Page 8]. 
+
+[Page 8]",8,false,true,0,"Described Parental Care instead of the Convalescence benefit (INR 5,000 for 10+ days, p8); right page, wrong benefit"
+107,"Can the insurer cancel my policy, and how much notice must it give?",answerable,"Yes, the insurer can cancel the insurance policy by giving the insured at least 15 days written notice [Page 17].",17,false,true,1,Correct core answer; omitted pro-rata refund and renewal caveat
+108,"If my claim is rejected, how long do I have to take legal action?",answerable,"If a claim is made and rejected, you must start court action or a suit within 12 months after the rejection [Page 18]. Alternatively, if arbitration takes place, you must do so within 12 calendar months after the Arbitrator or Arbitrators have made their award, otherwise all benefits under the policy will be forfeited [Page 18].",18,false,true,1,
+109,What is the maximum entry age to buy this policy?,not_in_doc,This information is not mentioned in the provided document.,,true,false,1,
+110,Is there a discount for buying the policy online?,not_in_doc,This information is not mentioned in the provided document.,,true,false,1,

@@ -1,0 +1,11 @@
+id,question,type,expected_answer,expected_pages
+101,How many days of grace do I get to pay my renewal premium without losing continuity benefits?,answerable,15 days after the premium due date,"3,17"
+102,"How much does my sum insured increase for each claim-free renewal, and what is the cap?",answerable,"5% per claim-free renewal, maximum 25% of Sum Insured in any policy year",14
+103,"If I cancel the policy myself after two months and have made no claim, how much premium is refunded?",answerable,"50% of annual rate (period on risk up to three months), with at least 15 days written notice",17
+104,What is the minimum number of inpatient beds a hospital needs in a town with a population below 10 lakh?,answerable,At least 10 inpatient beds (15 in all other places),3
+105,Is dental treatment covered?,answerable,"No, unless required because of accidental injury to natural teeth needing hospitalisation",11
+106,"Is there a payout for a long hospital stay, and who qualifies?",answerable,"Convalescence benefit INR 5,000 for 10 or more consecutive days in hospital; insured aged above 10 and below 60; once per policy period",8
+107,"Can the insurer cancel my policy, and how much notice must it give?",answerable,"Yes, with at least 15 days written notice and pro-rata refund; renewals ordinarily not refused except fraud, moral hazard or misrepresentation","16,17"
+108,"If my claim is rejected, how long do I have to take legal action?",answerable,"Within 12 months of the rejection, otherwise all benefits are forfeited",18
+109,What is the maximum entry age to buy this policy?,not_in_doc,,
+110,Is there a discount for buying the policy online?,not_in_doc,,

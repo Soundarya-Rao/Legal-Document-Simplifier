@@ -72,25 +72,25 @@ Most people sign legal agreements—leases, insurance policies, employment contr
                    └──────────────────┬───────────────────┘      │
                                       │                          │
                                       ▼                          ▼
-                   ┌──────────────────────────────────────┐   ┌─────────────────────────────────────┐
-                   │  Summary & Risky Clause Analysis     │   │     Recursive Character Chunking    │
-                   │  (Standard pass or Group & Merge)    │   │      (chunk_size=1500, overlap=200) │
-                   └──────────────────────────────────────┘   └──────────────────┬──────────────────┘
-                                                                                 │
-                                                                       (gemini-embedding-2)
-                                                                                 │
-                                                                                 ▼
-                                                              ┌─────────────────────────────────────┐
-                                                              │          FAISS Vector Store         │
-                                                              │       (Top-4 Semantic Retrieval)    │
-                                                              └──────────────────┬──────────────────┘
-                                                                                 │
-                                                                                 ▼
-                                                              ┌─────────────────────────────────────┐
-                                                              │      Grounded Answer Generation     │
-                                                              │  • [Page N] Normalized Citations    │
-                                                              │  • Refusal if not in document       │
-                                                              └─────────────────────────────────────┘
+                   ┌──────────────────────────────────────┐   ┌────────────────────────────────────────┐
+                   │  Summary & Risky Clause Analysis     │   │      Recursive Character Chunking      │
+                   │  (Standard pass or Group & Merge)    │   │       (chunk_size=1500, overlap=200)   │
+                   └──────────────────────────────────────┘   └───────────────────┬────────────────────┘
+                                                                                  │
+                                                                        (gemini-embedding-2)
+                                                                                  │
+                                                                                  ▼
+                                                              ┌────────────────────────────────────────┐
+                                                              │           FAISS Vector Store           │
+                                                              │ Hybrid retrieval: FAISS + BM25 (top 8) │
+                                                              └───────────────────┬────────────────────┘
+                                                                                  │
+                                                                                  ▼
+                                                              ┌────────────────────────────────────────┐
+                                                              │       Grounded Answer Generation       │
+                                                              │  • [Page N] Normalized Citations       │
+                                                              │  • Refusal if not in document          │
+                                                              └────────────────────────────────────────┘
 ```
 
 1. **PDF Text Extraction**: Uses `pdfplumber` to extract layout-aware text from each page, wrapping text into LangChain `Document` objects with 1-based page metadata (`metadata={"page": n}`). Scanned documents with non-selectable text are flagged immediately.
@@ -102,7 +102,7 @@ Most people sign legal agreements—leases, insurance policies, employment contr
    - **Chunking**: Text is split into semantically coherent passages using `RecursiveCharacterTextSplitter` with configurable sizing (`chunk_size=1500`, `chunk_overlap=200`), preserving page metadata.
    - **Embeddings**: Chunks are embedded using `gemini-embedding-2` in controlled batches.
    - **Indexing**: Embeddings are stored in a `FAISS` index (`faiss-cpu`) that is held in memory and also saved to `.cache/` for reuse.
-   - **Retrieval & Citations**: For each user query, the retriever fetches the top 4 most relevant chunks. The response generator synthesizes the answer, strictly normalizing citations to `[Page N]` format.
+   - **Retrieval & Citations**: For each user query, the retriever uses hybrid retrieval (FAISS semantic search + BM25 keyword search, merged with reciprocal rank fusion, top 8 chunks) to fetch the most relevant chunks. The response generator synthesizes the answer, strictly normalizing citations to `[Page N]` format.
    - **Strict Grounding**: If the requested fact is missing from the document, the model explicitly responds: *"This information is not mentioned in the document."*
 
 ---
@@ -122,6 +122,7 @@ Most people sign legal agreements—leases, insurance policies, employment contr
 - **LLM Orchestration**: [LangChain](https://www.langchain.com/) (`langchain`, `langchain-core`, `langchain-community`, `langchain-google-genai`)
 - **AI Models**: Google Gemini (`gemini-3.6-flash`, `gemini-3.5-flash-lite`, `gemini-embedding-2`)
 - **Vector Search**: [FAISS](https://github.com/facebookresearch/faiss) (`faiss-cpu`)
+- **Keyword Search**: BM25 (`rank_bm25`, keyword search)
 - **Document Processing**: `pdfplumber`
 - **Environment Management**: `python-dotenv`
 
@@ -149,6 +150,13 @@ Most people sign legal agreements—leases, insurance policies, employment contr
 │   ├── __init__.py         # Package marker
 │   ├── check_setup.py      # Environment and API key verification script
 │   ├── list_models.py      # Available Gemini models inspection script
+│   ├── run_eval.py         # Resumable RAG evaluation runner (--k, --hybrid, --only, --questions)
+│   ├── eval_questions.csv  # 30-question evaluation dataset
+│   ├── heldout_questions.csv # 10-question held-out evaluation dataset
+│   ├── eval_results.csv    # Baseline evaluation results (k=4, FAISS only)
+│   ├── eval_results_k8.csv # Evaluation results for k=8 (FAISS only)
+│   ├── eval_results_k8_hybrid.csv # Evaluation results for k=8 + hybrid (FAISS + BM25, RRF)
+│   ├── eval_results_heldout_questions.csv # Held-out evaluation results on frozen setup
 │   ├── test_rag.py         # End-to-end command-line RAG pipeline test
 │   └── verify_chat_test.py # AppTest verification for chat order and layout
 ├── screenshots/            # UI screenshots for documentation
@@ -161,8 +169,35 @@ Most people sign legal agreements—leases, insurance policies, employment contr
 ## Tested On
 
 - **Residential Rental Agreement**: 4-page standard residential lease agreement (security deposits, maintenance obligations, termination clauses, inspection rights).
-- **Retail Health Insurance Policy**: ~27-page comprehensive policy document (pre-existing condition waiting periods, room rent caps, specific illness exclusions, claim procedures).
+- **Retail Health Insurance Policy**: 27-page SBI General Insurance retail health policy (publicly available wording): pre-existing condition waiting periods, room rent caps, specific illness exclusions, claim procedures.
 - *All testing performed in English.*
+
+---
+
+## Evaluation
+
+Evaluated the app on a 27-page retail health insurance policy using 30 labelled questions (20 answerable with known pages, 10 not in the document). Answers and page numbers were verified against the policy text, and responses were graded manually.
+
+| Setup | Answers correct | Correct refusals |
+|---|---|---|
+| Baseline (k=4, FAISS only) | 12/20 | 10/10 |
+| k=8 + hybrid (FAISS + BM25, RRF) | 17/20 | 10/10 |
+| Held-out check, 10 unseen questions, frozen setup | 7/8 | 2/2 |
+
+Retrieval was the main failure: the correct chunk was missing from the top 4 results, so the model
+refused. Raising k to 8 fixed 4 of 8 failures and adding BM25 keyword search fixed 2 more (the
+question wording did not match the policy wording, e.g. "pay anything extra" vs "co-pay").
+
+Known failures:
+- Pre-hospitalisation limit: returned the 30-day window and missed the 10% cap.
+- Claim deadline: said there is no fixed deadline; the policy says 15 days from discharge (page 13).
+- Pre-existing waiting period: stated "44 months" instead of 48 while citing the right page.
+- Held-out: returned the Parental Care benefit instead of the Convalescence benefit.
+
+Notes: citation accuracy is not answer accuracy (several wrong answers cite the correct page). Every
+run used the gemini-3.5-flash-lite fallback because the free-tier quota of the main model was
+exhausted, which may affect answer quality. The 30 questions were used to choose k and hybrid
+retrieval, so the 10 held-out questions provide the unbiased check. The evaluation set is small.
 
 ---
 
@@ -246,6 +281,10 @@ Open `http://localhost:8501` in your browser.
   ```bash
   python tests/test_rag.py
   ```
+- **RAG Evaluation Benchmark**:
+  ```bash
+  python tests/run_eval.py --questions tests/heldout_questions.csv
+  ```
 
 ---
 
@@ -254,4 +293,4 @@ Open `http://localhost:8501` in your browser.
 - **Regional Language Support**: Multilingual summarization and cross-lingual question-answering.
 - **Optical Character Recognition (OCR)**: Ingestion pipeline for scanned physical contracts and image-based PDFs using OCR engines.
 - **User Accounts & Saved Workspaces**: Secure user sessions allowing users to organize contracts and track agreement lifecycles.
-- **Standardized Evaluation Benchmark**: Curated evaluation dataset with ground-truth risk classifications to systematically benchmark and measure prompt accuracy.
+- **Answer verification**: Check numbers in answers against the retrieved text.
