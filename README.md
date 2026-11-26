@@ -6,6 +6,12 @@ An intelligent AI assistant designed to simplify complex legal documents (rental
 
 ![Hero / Landing Page](screenshots/hero.png)
 
+## Demo
+
+[![Watch the demo video](https://img.youtube.com/vi/-rU3oE2SE2c/hqdefault.jpg)](https://youtu.be/-rU3oE2SE2c)
+
+▶ **[Watch the demo video on YouTube](https://youtu.be/-rU3oE2SE2c)**
+
 ---
 
 ## Why Legal Document Simplifier?
